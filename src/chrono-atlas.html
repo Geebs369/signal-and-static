@@ -1,0 +1,56 @@
+<!-- title:Chrono-Atlas — Signal &amp; Static|desc:Drag through 20,000 years of melting ice and rising seas. Watch Doggerland, Sundaland, Beringia and the Persian Gulf drown, with monuments, the precession clock and the Younger Dryas on one timeline.|js:atlas.js -->
+<section class="hero">
+  <div class="kicker">Station 02 · Deep-time navigation</div>
+  <h1>Chrono-Atlas</h1>
+  <p class="lede">Twenty thousand years ago the sea sat about 130 metres lower. You could walk from France to England, from Siberia to Alaska, and from Malaysia to Borneo. Drag the slider to melt the ice, and watch where people may have lived get drowned.</p>
+</section>
+
+<div class="panel" data-label="Time controls">
+  <div class="row" style="justify-content:space-between">
+    <div><span class="big" id="ya">20,000</span><span class="readout">years ago · <b id="date">—</b></span></div>
+    <div class="grid g3x">
+      <div class="stat"><small>Sea level vs today</small><span class="big" id="sl">—</span></div>
+      <div class="stat"><small>Seafloor exposed</small><span class="big" id="area">—</span></div>
+      <div class="stat"><small>Equinox age (IAU)</small><span class="big" id="age">—</span></div>
+    </div>
+  </div>
+  <input id="slider" type="range" min="0" max="20000" step="50" value="20000" aria-label="Years ago" style="margin-top:12px">
+  <div class="row" style="margin-top:6px">
+    <button type="button" data-go="20000">Ice-age peak</button>
+    <button type="button" data-go="14600">Meltwater pulse 1A</button>
+    <button type="button" data-go="12850">Younger Dryas</button>
+    <button type="button" data-go="11500">Göbekli Tepe begins</button>
+    <button type="button" data-go="8200">Doggerland's end</button>
+    <button type="button" data-go="0">Today</button>
+    <button type="button" id="play">▶ Play</button>
+  </div>
+</div>
+
+<div class="grid cols">
+  <div class="panel" data-label="Map">
+    <div class="row" style="margin-bottom:8px"><label for="region">Region</label><select id="region"></select><label><input type="checkbox" id="ice" checked> Ice sheets (schematic)</label></div>
+    <div class="canvas-wrap"><canvas id="map" width="1440" height="720"></canvas></div>
+    <div class="legend"><span><i style="background:#0b2a44"></i>Sea</span><span><i style="background:#e0a53a"></i>Dry then, underwater today</span><span><i style="background:#3f5f3a"></i>Land</span><span><i style="background:#1d4e63"></i>Inland lake or basin</span><span><i style="background:rgba(235,245,255,.75)"></i>Ice sheet</span><span><i style="background:#ff5d6c;border-radius:50%"></i>Site (tap)</span></div>
+  </div>
+  <div class="panel" data-label="Site dossier" id="dossier">
+    <p class="note" style="margin-top:0">Tap a red marker on the map, or pick a site:</p>
+    <select id="site-pick" style="width:100%"></select>
+    <div id="site-info" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="panel" data-label="Precession clock · which constellation rises behind the spring Sun">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="note">Earth's axis wobbles like a spinning top, once every ~25,800 years, so the background constellation at the spring equinox slowly shifts. That shift gives the astrological "ages."</span>
+  <span><button type="button" id="sys-iau" class="on">IAU boundaries</button> <button type="button" id="sys-eq">Equal 30° signs</button></span></div>
+  <div class="timeline" id="zt"></div>
+  <div class="row readout" style="justify-content:space-between;margin-top:4px"><span>18,050 BCE</span><span>hatched = Younger Dryas cold snap</span><span>today</span></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="case" style="padding-left:12px"><h3 style="margin-top:0">The Leo idea, stated fairly</h3><p class="note">Some authors link the Sphinx (a lion facing due east) to the Age of Leo, and see the end of the last ice age as a remembered catastrophe. On this view the Younger Dryas, a sudden plunge back into cold 12,900 years ago that some researchers blame on a comet, marks a cosmic turning point at the start of Leo.</p></div>
+    <div class="case" style="padding-left:12px"><h3 style="margin-top:0">What the catastrophe engine found <span class="tag v-maybe">coincidence</span></h3><p class="note">With IAU boundaries, Leo runs 10,661–8,031 BCE. The Younger Dryas begins around <b>10,897 BCE, about 235 years before Leo</b>, while the Sun was still in Virgo under both systems. Its end, around 9,704 BCE, and Meltwater Pulse 1B do fall inside Leo, and so does Plato's 9,600 BC date for Atlantis. Across 34 well-dated catastrophes, Leo got 6 against 7 expected by chance (p = 0.67), so the zodiac shows no pull. A striking alignment, but not a pattern.</p></div>
+  </div>
+</div>
+
+<div class="panel" data-label="How this map is made">
+  <p class="note" style="margin-top:0">Topography and seafloor come from NOAA's ETOPO global relief at 5 arc-minutes (about 9 km). The sea-level curve is a simplified global average adapted from Lambeck et al. (2014) and Fairbanks (2005). For each grid cell we computed the lowest sea level at which it still connects to the open ocean. Enclosed basins like the Black Sea and Caspian are therefore shown as lakes. This is the same model behind the coastal-sites test on RealAether, which found the oldest well-dated sites hug the coast more than chance predicts (1.4×), but no sign of a lost coastal civilisation beyond that.</p>
+  <p class="note"><b>Known limits:</b> no rebound of land that was pushed down by the ice (isostasy), so coasts near the old ice sheets are rough. The ice outlines are hand-drawn schematics, not reconstructions. "Years ago" is counted from about 1950. Small features under ~10 km, like narrow straits or islands, won't show.</p>
+</div>

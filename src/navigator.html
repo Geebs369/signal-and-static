@@ -1,0 +1,60 @@
+<!-- title:Starship Navigator — Signal &amp; Static|desc:Plot a course to real planets around nearby stars with NASA Exoplanet Archive data, compare chemical, ion, fusion, light-sail and fictional warp engines for trip time and energy, and check what Star Citizen gets right.|js:navigator.js -->
+<section class="hero">
+  <div class="kicker">Station 04 · Astrogation</div>
+  <h1>Starship Navigator</h1>
+  <p class="lede">Every planet on this chart is real. They're the confirmed worlds within 65 light-years, from NASA's Exoplanet Archive. Pick a destination, choose an engine, and the console will tell you the trip time, the clock on board, and the energy bill.</p>
+</section>
+
+<div class="grid cols">
+  <div class="panel" data-label="Star chart · top-down, Sun at center">
+    <div class="canvas-wrap"><canvas id="chart" width="760" height="560"></canvas></div>
+    <div class="row" style="margin-top:8px"><label for="range">Range</label><select id="range"><option value="15">15 ly</option><option value="30" selected>30 ly</option><option value="66">65 ly</option></select><label><input type="checkbox" id="hab"> Only temperate rocky candidates</label></div>
+    <p class="note" style="margin-bottom:0">Dots are star systems with confirmed planets. Bigger dots mean more planets, and green ones have a temperate rocky candidate (gets 0.25–1.5× Earth's sunlight and is at most 1.8 Earth radii or 10 Earth masses). Tap a system to target it.</p>
+  </div>
+  <div class="panel" data-label="Target">
+    <div id="target"><p class="note">No target. Tap a star or pick from the table below.</p></div>
+  </div>
+</div>
+
+<div class="panel" data-label="Course calculator">
+  <div class="grid g4">
+    <div><label for="dist">Distance (light-years)</label><input id="dist" type="number" min="0.01" step="0.01" value="4.24" style="width:100%"></div>
+    <div><label for="mass">Payload</label><select id="mass" style="width:100%"><option value="0.001">1 g chip (Starshot)</option><option value="1000" selected>1-tonne probe</option><option value="1e6">1,000-tonne crewed ship</option><option value="5e7">Generation ship (50,000 t)</option></select></div>
+    <div><label for="stop">Mission</label><select id="stop" style="width:100%"><option value="0">Fly-by (no braking)</option><option value="1">Stop and orbit</option></select></div>
+    <div><label for="warp">Warp factor (fiction): <b id="warpv">10</b>× light</label><input id="warp" type="range" min="1" max="3" step="0.01" value="1"></div>
+  </div>
+  <div class="scroll" style="margin-top:12px;max-height:none"><table><thead><tr><th>Engine</th><th>Status</th><th>Cruise speed</th><th>Earth time</th><th>Ship time</th><th>Energy (payload KE)</th><th>× world yearly energy</th></tr></thead><tbody id="eng"></tbody></table></div>
+  <p class="note">Energy is the payload's kinetic energy at cruise speed, doubled for a stop. That's the bare minimum. Real rockets must also carry their fuel, which multiplies the bill enormously (the rocket equation). The world uses about 6×10²⁰ joules a year. Ship time includes relativity's time slow-down.</p>
+</div>
+
+<div class="panel" data-label="Nearby planets · NASA Exoplanet Archive">
+  <div class="row" style="margin-bottom:8px"><input id="q" type="search" placeholder="Search star or planet…" style="font:13px var(--mono);background:#07101a;color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:6px 8px;min-width:220px"><span class="readout" id="count"></span></div>
+  <div class="scroll"><table><thead><tr><th data-k="n">Planet</th><th data-k="ly">Distance (ly)</th><th data-k="r">Radius (⊕)</th><th data-k="m">Mass (⊕)</th><th data-k="per">Year (days)</th><th data-k="teq">Temp (K)</th><th data-k="s">Sunlight (⊕)</th><th data-k="y">Found</th></tr></thead><tbody id="tbl"></tbody></table></div>
+  <p class="note" id="src"></p>
+</div>
+
+<aside class="panel sidebar" data-label="Sidebar · Star Citizen: right vs wrong">
+  <p class="note" style="margin-top:0">Star Citizen is a fun yardstick: a game that sweats the details. Here's how its universe stacks up against real physics.</p>
+  <div class="grid g2">
+    <div>
+      <h3 class="green" style="margin-top:0">What it gets right</h3>
+      <ul class="note">
+        <li><b>Newtonian flight.</b> Ships have thrusters on every face, keep drifting when you cut the engines, and can fly sideways or spin to fire backward. That's how motion works in space.</li>
+        <li><b>G-forces bite.</b> Pilots grey out and black out under hard turns. Real pilots lose consciousness at around 5–9 g sustained.</li>
+        <li><b>Planets at real scale.</b> Seamless flight from orbit to surface, with atmospheres that thin with height, reentry heating and day-night cycles.</li>
+        <li><b>Gas giants without surfaces.</b> Crusader has no ground to land on, so people live on floating platforms. That's plausible, like proposed cloud cities for Venus.</li>
+        <li><b>Hydrogen fuel.</b> Hydrogen is the most common element and a real propellant, and scooping it from gas giants is a serious idea.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="red" style="margin-top:0">What it bends or breaks</h3>
+      <ul class="note">
+        <li><b>Speed caps.</b> Ships top out at a set speed in normal flight. In real space, as long as you have fuel you keep accelerating. There's no top speed short of light.</li>
+        <li><b>Quantum travel.</b> Crossing a star system in minutes at a large fraction of light speed, then stopping on a dime, would need impossible energy and acceleration with no felt g-force.</li>
+        <li><b>Jump points.</b> Stable, flyable wormholes between stars. General relativity allows wormholes on paper, but keeping one open needs exotic negative energy nobody has ever found.</li>
+        <li><b>Artificial gravity.</b> Decks pull you down at 1 g with no spin. No known physics does that. Real designs would need rotating sections.</li>
+        <li><b>Sound in space</b>, short weapon ranges and cramped star systems are for gameplay and drama. Real space is silent, and real systems are vastly emptier.</li>
+      </ul>
+    </div>
+  </div>
+</aside>
